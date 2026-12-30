@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laboratório de tempo limite com cancelamento</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="pagina">
+  <header class="topo">
+    <span class="selo"><span class="ponto"></span> demonstração no navegador</span>
+    <h1>O limite é da operação, não de cada etapa</h1>
+    <p class="sub">Três etapas com limite próprio de 2 segundos podem fazer quem chamou esperar 6 segundos. Com um prazo único compartilhado, a espera total nunca passa do prazo, e cada etapa recebe somente o tempo que ainda resta.</p>
+  </header>
+
+  <section class="cartao">
+    <div class="form-grade">
+      <label>Prazo total da operação (ms)
+        <input id="prazo" type="number" min="300" step="100" value="2000">
+      </label>
+      <label>Limite próprio de cada etapa, no desenho sem prazo (ms)
+        <input id="por-etapa" type="number" min="300" step="100" value="2000">
+      </label>
+      <label>Duração da etapa 1, buscar cadastro (ms)
+        <input id="etapa1" type="number" min="0" step="100" value="700">
+      </label>
+      <label>Duração da etapa 2, consultar saldo (ms)
+        <input id="etapa2" type="number" min="0" step="100" value="900">
+      </label>
+      <label>Duração da etapa 3, montar resposta (ms)
+        <input id="etapa3" type="number" min="0" step="100" value="600">
+      </label>
+    </div>
+    <div class="acoes">
+      <button class="primario" id="simular" type="button">Simular com prazo compartilhado</button>
+    </div>
+    <div class="log" id="log" aria-live="polite"></div>
+    <div class="barras" id="barras"></div>
+    <p class="resumo" id="resumo"></p>
+  </section>
+
+  <section class="grade">
+    <article class="cartao passo">
+      <span class="numero">1</span>
+      <h2>Prazo é um instante final</h2>
+      <p>Cada etapa recebe o tempo que resta até o mesmo instante final. Prazo filho nunca estende o prazo pai.</p>
+    </article>
+    <article class="cartao passo">
+      <span class="numero">2</span>
+      <h2>Cancelar de verdade</h2>
+      <p>Quando o tempo acaba, o sinal de cancelamento é acionado para o trabalho parar, e não apenas para quem chamou desistir de esperar.</p>
+    </article>
+    <article class="cartao passo">
+      <span class="numero">3</span>
+      <h2>Erro com nome e etapa</h2>
+      <p>Tempo limite e cancelamento de quem chamou são erros diferentes, e o erro de tempo limite nomeia a etapa onde o prazo acabou.</p>
+    </article>
+  </section>
+
+  <footer class="rodape">
+    Projeto pessoal de estudo. Código e testes no <a href="https://github.com/LowM1nt/timeout-cancel-lab">repositório no GitHub</a>.
+  </footer>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
