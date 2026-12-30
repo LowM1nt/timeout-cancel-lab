@@ -1,0 +1,1 @@
+{"description":"Laboratório de tempo limite com cancelamento: prazo compartilhado entre etapas, AbortSignal e cancelamento externo distinguido.","name":"timeout-cancel-lab","private":true,"scripts":{"exemplo":"node examples/uso.js","test":"node --test"},"type":"module","version":"1.0.0"}
